@@ -19,7 +19,7 @@ appears and says what went wrong.
 
 | What | Where |
 |---|---|
-| Code (this folder) | `OneDrive\Documents\morning-brief` |
+| Code (this folder) | `Projects\morning-brief` (C:\Users\<you>\Projects, outside OneDrive) |
 | Settings you can edit | `settings.json` here: news sites, headline count, Gmail search, your name |
 | Saved pages | `%LOCALAPPDATA%\morning-brief\pages\` (`latest.html` is always today's) |
 | Google key + sign-in token | `%LOCALAPPDATA%\morning-brief\` (on this PC only, never synced) |

@@ -19,7 +19,7 @@ RSS feeds. It can also email that page to the owner's own Gmail (`email_me` in `
 
 ## Architecture
 
-`brief/main.py` is the entry point: `run()` → `gather()` → `render.build_page()` → `save_page()` → `email_page()` → `RunLog.finish()`.
+`brief/main.py` is the entry point: `run()` â†’ `gather()` â†’ `render.build_page()` â†’ `save_page()` â†’ `email_page()` â†’ `RunLog.finish()`.
 
 - **Sections fail independently.** `gather()` wraps Google, each PC check, and each news feed in its own
   try/except. A failure becomes a message shown in that section of the page and an entry in the run log; it
@@ -28,7 +28,7 @@ RSS feeds. It can also email that page to the owner's own Gmail (`email_me` in `
 - **Dependency injection for tests.** `gather(..., google=, pc=, fetcher=)` and `run(**fakes)` accept fakes;
   `updates.winget_upgrades(run=)` / `windows_updates(run=)` accept a fake `subprocess.run`. New external calls
   should follow the same pattern so tests never touch real accounts, the PC, or the internet.
-- **Code vs. data split** (`config.py`): code lives in OneDrive; private data (Google client secret + token,
+- **Code vs. data split** (`config.py`): code lives in C:\Users\<you>\Projects; private data (Google client secret + token,
   saved pages, `state/seen.json`, `logs/runs.jsonl`) lives in `%LOCALAPPDATA%\morning-brief\` (override with
   `MORNING_BRIEF_DATA`). Never write secrets or state into the repo folder.
 - **Google** (`google_data.py`): scopes are `gmail.readonly`, `gmail.send` (only ever to the user's own address),
@@ -39,7 +39,7 @@ RSS feeds. It can also email that page to the owner's own Gmail (`email_me` in `
   filtered via `SeenStore`, feeds are round-robin interleaved so one site can't dominate, capped at
   `news_per_section`. `seen.json` is saved atomically (tmp + replace).
 - **Updates** (`updates.py`): read-only; each check returns `None` on non-Windows. The Chrome "latest" is the
-  newest version with rollout fraction ≥ `ROLLOUT_THRESHOLD` (0.5), not the newest 1% early-rollout build.
+  newest version with rollout fraction â‰¥ `ROLLOUT_THRESHOLD` (0.5), not the newest 1% early-rollout build.
   winget output parsing (`parse_winget_table`) is tested against real captured output, spinner characters included.
 - **Rendering** (`render.py`): all outside text goes through `esc()` and URLs through `safe_url()`. Keep that
   for any new content (there's a test for escaping and bad links).
